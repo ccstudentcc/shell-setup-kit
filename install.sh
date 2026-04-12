@@ -7,6 +7,13 @@ BLE_TMP="$TMP_DIR/ble.sh"
 
 mkdir -p "$TMP_DIR"
 
+is_true() {
+  case "${1:-}" in
+    1|true|TRUE|yes|YES|y|Y) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
 ensure_sudo() {
   if ! sudo -n true 2>/dev/null; then
     echo "sudo is required for package installation."
@@ -32,7 +39,9 @@ install_ble() {
 
 install_atuin() {
   curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh -s -- --non-interactive
-  "$HOME/.atuin/bin/atuin" import auto || true
+  if ! is_true "${SKIP_ATUIN_IMPORT:-}"; then
+    "$HOME/.atuin/bin/atuin" import auto || true
+  fi
 }
 
 install_configs() {
@@ -48,10 +57,21 @@ install_configs() {
 }
 
 main() {
-  install_packages
-  install_ble
-  install_atuin
-  install_configs
+  if ! is_true "${SKIP_PACKAGES:-}"; then
+    install_packages
+  fi
+
+  if ! is_true "${SKIP_BLE:-}"; then
+    install_ble
+  fi
+
+  if ! is_true "${SKIP_ATUIN:-}"; then
+    install_atuin
+  fi
+
+  if ! is_true "${SKIP_CONFIGS:-}"; then
+    install_configs
+  fi
 
   echo "Done. Restart your shell or run: source ~/.bashrc"
 }
