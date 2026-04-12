@@ -3,6 +3,7 @@
 Reusable Bash configuration with modular `~/.bashrc.d` scripts, `ble.sh` autosuggestions, Atuin history search, and `uv` mirror config.
 
 ## Contents
+- `install.sh`: automated installer for packages, tools, and configs.
 - `bashrc.append.sh`: safe, interactive-only snippet to source `~/.bashrc.d` and add aliases.
 - `bashrc.d/`: modular enhancements (fzf, direnv, ble.sh, atuin).
 - `uv/uv.toml`: `uv` index mirror config (Tsinghua PyPI).
@@ -21,7 +22,12 @@ Notes:
 - `fd-find` command is `fdfind` on Ubuntu.
 
 ## Install
-### 1) Bash config
+### 1) Automated install
+```
+./install.sh
+```
+
+### 2) Manual install
 Create `~/.bashrc.d` if it does not exist:
 ```
 mkdir -p ~/.bashrc.d
@@ -39,27 +45,7 @@ Reload:
 source ~/.bashrc
 ```
 
-### 2) Install ble.sh
-```
-mkdir -p ~/tmp
-rm -rf ~/tmp/ble.sh
-
-git clone --recursive --depth 1 --shallow-submodules \
-  https://github.com/akinomyoga/ble.sh ~/tmp/ble.sh
-
-make -C ~/tmp/ble.sh install PREFIX=~/.local
-```
-
-### 3) Install Atuin
-```
-curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh -s -- --non-interactive
-```
-Import history (optional but recommended):
-```
-~/.atuin/bin/atuin import auto
-```
-
-### 4) Configure uv
+### 3) Configure uv
 ```
 mkdir -p ~/.config/uv
 cp uv/uv.toml ~/.config/uv/uv.toml
