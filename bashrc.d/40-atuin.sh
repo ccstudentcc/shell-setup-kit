@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # atuin (interactive only)
 [ -n "$BASH_VERSION" ] || return
 case $- in
