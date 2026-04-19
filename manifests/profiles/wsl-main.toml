@@ -1,0 +1,7 @@
+name = "wsl-main"
+shells = ["bash", "zsh"]
+capabilities = ["shell-core"]
+
+[host]
+kind = "wsl"
+distro = "ubuntu"

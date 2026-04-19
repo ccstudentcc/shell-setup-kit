@@ -1,0 +1,3 @@
+name = "zsh"
+entry_file = "~/.zshrc"
+managed_source = "~/.config/shell-setup-kit/zsh/main.zsh"

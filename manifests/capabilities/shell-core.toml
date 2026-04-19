@@ -1,0 +1,13 @@
+name = "shell-core"
+packages = ["fzf", "direnv"]
+tools = ["atuin", "ble.sh"]
+plugins = ["powerlevel10k"]
+
+[fragments]
+shared = [
+  "config/shared/env.sh",
+  "config/shared/aliases.sh",
+  "config/shared/functions.sh",
+]
+bash = ["config/bash/interactive.sh"]
+zsh = ["config/zsh/interactive.zsh"]
